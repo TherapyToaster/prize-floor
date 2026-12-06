@@ -1,11 +1,15 @@
-# Toasty's Prize Floor: v0.7.9 (six wings, twenty-nine machines, wall TVs, 255 NFT frames)
+# Toasty's Prize Floor: v0.7.10 (six wings, twenty-nine machines, wall TVs, 258 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
 
 ## Live tree trim (2026-12-05)
 
-The version backup folders (`v0.6/`, `v0.5.2/`, `v0.5.1/`, `v0.5/`, `v0.4/`, `v0.3/`, `v0.2/`) and two unreferenced HTML copies (`hs.html`, a leftover v0.5.2 build, and `index-pre-hs.html`) were removed from the live tree to shrink the GitHub Pages artifact. Git history still has them, and the source backups stay on the build box. The live game is this v0.7.9 folder.
+The version backup folders (`v0.6/`, `v0.5.2/`, `v0.5.1/`, `v0.5/`, `v0.4/`, `v0.3/`, `v0.2/`) and two unreferenced HTML copies (`hs.html`, a leftover v0.5.2 build, and `index-pre-hs.html`) were removed from the live tree to shrink the GitHub Pages artifact. Git history still has them, and the source backups stay on the build box. The live game is this v0.7.10 folder.
+
+## v0.7.10: 3 more framed works (2026-12-06 add-on)
+
+Three more pieces from artists who gave permission (Coty, 6:45 AM ET Dec 6). All three hang on the No Signal Hall left high wall: *Mr. Toasty*, the rotating 3D name logo from the Code art collection, credited to Code art (no artist was listed; lobby north was full), *Performance* (Quantum Vortex) and *ROCKET MAN #1* (ROCKET MAN). None were held back: ROCKET MAN was checked for NASA, Tesla and SpaceX marks and has none (borderline Starman evocation only). A small mouse pointer is visible in some Mr. Toasty frames because the GIF is a capture of the generative page (borderline OS chrome, no window or dialog). Credit wording was re-audited: GLITCHED SKULLZ #087 and #002, like every other piece, are credited to Coty Lake as the artist only, with no ownership wording.
 
 ## v0.7.9: 42 more framed works (2026-12-05 add-on)
 
