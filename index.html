@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Toasty's Prize Floor — v0.7.10</title>
+<title>Toasty's Prize Floor — v0.7.11</title>
 <style>
 :root{--y:#FFD400;--m:#ff2bd6;--c:#00f0ff;--k:#05070d;--cream:#f2ecd6}
 *{box-sizing:border-box}
@@ -120,12 +120,13 @@ body.inMachine #rot{display:none!important}
 <canvas id="c"></canvas>
 <div id="overlay">
   <h1>TOASTY'S PRIZE FLOOR</h1>
-  <h2>v0.7.10 · SIX WINGS · 29 MACHINES · WALL TVs · 258 NFT FRAMES</h2>
+  <h2>v0.7.11 · SIX WINGS · 29 MACHINES · WALL TVs · 258 NFT FRAMES</h2>
   <div class="go" id="go">CLICK TO ENTER</div>
   <div class="ctl" id="ctl"><b>WASD</b> walk · <b>MOUSE</b> look · <b>SHIFT</b> hurry · <b>E</b> / <b>CLICK</b> use · <b>C</b> card binder · <b>O</b> graphics Low/High<br>
   At a machine: <b>MOUSE</b> or <b>A/D</b> aim/steer/pick · <b>CLICK</b>/<b>SPACE</b> play · <b>W/S</b> extra moves · <b>1-4</b> Rerun channels · <b>T</b> nudge a pusher · <b>E</b> or <b>Q</b> step back<br>
   Win Stubs, feed them to the <b>Stub Toaster</b>, then spend counted Stubs at the <b>Prize Counter</b>. Trade extras at the <b>Swap Fridge</b>.<br>
   Framed works on the walls are credited to their artists — look at one and press <b>E</b>, or open <b>WALL CREDITS</b>.<br>
+  The neon <b>GALLERY</b> door on the west side of the lobby leads back to Coty's 3D Art Gallery.<br>
   In-game Tokens only. No real money. Mild crumbs.</div>
   <div class="qrow" onclick="event.stopPropagation()">GRAPHICS <button id="qLow">LOW</button><button id="qHigh">HIGH</button><button id="qCredits">WALL CREDITS</button></div>
 </div>
@@ -157,7 +158,7 @@ body.inMachine #rot{display:none!important}
 <li><b>❚❚</b> pauses and sets graphics. <b>?</b> shows this again. Look at a framed work or press <b>USE</b> for its credit, or open <b>WALL CREDITS</b> for the full list.</li>
 <li>Sideways (landscape) gives the best view. Tokens are for play only, with no real money.</li></ul>
 <button id="howtoOk">GOT IT</button></div></div>
-<div id="ver">v0.7.10 · prototype<br><span id="qv"></span></div>
+<div id="ver">v0.7.11 · prototype<br><span id="qv"></span></div>
 <script type="module">
 import * as THREE from 'three';
 import RAPIER from 'rapier';
@@ -172,7 +173,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-const VERSION='0.7.10';
+const VERSION='0.7.11';
 const QS=new URLSearchParams(location.search);let FASTSIM=false;
 const $=id=>document.getElementById(id);
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -412,6 +413,8 @@ function shadowy(g,cast=true,receive=true){g.traverse(o=>{if(o.isMesh&&!(o.mater
 // Lobby: x[-15,15] z[-7,7]. Six wings 10 wide x 14 deep: north (z<-7) signal/crypt/kart at x=-10/0/10, south (z>7) crumb/diner/pit.
 const COLL=[];
 function block(x0,x1,z0,z1){COLL.push({x0,x1,z0,z1})}
+// v0.7.11 gallery door slab (free-standing, west half of the lobby): defined here so the NPC nav grid avoids it
+const GD={x:-9.8,z:1.2,W:1.9,H:2.8,open:0,going:0};block(GD.x-.17,GD.x+.17,GD.z-1.2,GD.z+1.2);
 const LOBBY_H=5,WING_H=4.6;
 const ZG={};
 const lobby=new THREE.Group();scene.add(lobby);ZG.lobby=lobby;
@@ -3887,6 +3890,84 @@ GAL_DATA.forEach((p,i)=>{
  TARGETS.push({id:'gal-dir',p:new THREE.Vector3(-5,1.62,-3.32),r:2.2,zone:'lobby',label:isTouch?'USE · Wall credits':'E · Wall credits',act:()=>openGalCredits()});
 }
 
+// ================= v0.7.11 GALLERY DOOR (back to the 3D Art Gallery) =================
+// A free-standing neon GALLERY door in the west half of the lobby (the lobby walls are full of prizes and framed works). Walk into it, or look at it and E / click / tap / USE.
+// Navigates the SAME frame (location.href) to ?ret= when it is a therapytoaster art-gallery URL, else to the default gallery URL.
+const GAL_DEFAULT_URL='https://therapytoaster.github.io/art-gallery/?from=prize';
+const FROM_GAL=QS.get('from')==='gallery';
+function galleryReturnURL(){
+ const raw=QS.get('ret');
+ if(raw){try{
+  const u=new URL(raw);const path=u.pathname;
+  const inGallery=path==='/art-gallery'||path.startsWith('/art-gallery/');
+  const okHost=u.hostname==='therapytoaster.github.io'||u.hostname==='www.therapytoaster.com'||u.hostname==='therapytoaster.com';
+  if(u.protocol==='https:'&&okHost&&!u.username&&!u.password&&!u.port&&inGallery){
+   if(!u.searchParams.has('from'))u.searchParams.set('from','prize');
+   return u.href}
+ }catch(e){}}
+ return GAL_DEFAULT_URL}
+if(FROM_GAL){play.pos.set(GD.x+4.8,1.6,GD.z);play.yaw=Math.PI/2;play.pitch=.1}
+{const yel=neon(0xFFD400,2.6),red=neon(0xff2b4a,2.4),cya=neon(0x00f0ff,2.4);
+ const hw=GD.W/2,T=.07;
+ const corrT=ctex(256,448,(x,w,h)=>{const vx=w/2,vy=h*.45;
+  const gr=x.createRadialGradient(vx,vy,3,vx,vy,w*.95);gr.addColorStop(0,'#fffbe0');gr.addColorStop(.14,'#FFD400');gr.addColorStop(.42,'#4a2060');gr.addColorStop(1,'#06030b');x.fillStyle=gr;x.fillRect(0,0,w,h);
+  const bw=16,bh=26,L=vx-bw,R=vx+bw,T=vy-bh,B=vy+bh;
+  const wx=(s,side)=>side<0?L-L*s:R+(w-R)*s,ty=s=>T-T*s,by=s=>B+(h-B)*s;
+  for(let i=0;i<9;i++){const s=Math.pow(i/9,1.7);x.fillStyle=i%2?'rgba(255,212,0,.16)':'rgba(255,43,214,.16)';x.beginPath();x.moveTo(wx(s,-1),by(s));x.lineTo(wx(s,1),by(s));const s2=Math.pow((i+1)/9,1.7);x.lineTo(wx(s2,1),by(s2));x.lineTo(wx(s2,-1),by(s2));x.fill()}
+  x.strokeStyle='rgba(0,240,255,.85)';x.lineWidth=2.2;x.beginPath();[[0,0],[w,0],[0,h],[w,h]].forEach(([ex,ey])=>{const cx=ex<vx?L:R,cy=ey<vy?T:B;x.moveTo(cx,cy);x.lineTo(ex,ey)});x.stroke();
+  x.strokeStyle='rgba(255,43,214,.7)';x.lineWidth=1.5;x.strokeRect(L,T,bw*2,bh*2);
+  const cols=['#00f0ff','#ff2bd6','#FFD400','#9f6bff'];let ci=0;
+  [-1,1].forEach(a=>{[[.12,.26],[.34,.5],[.58,.76]].forEach(([s0,s1])=>{const x0=wx(s0,a),x1=wx(s1,a);const h0=by(s0)-ty(s0),h1=by(s1)-ty(s1);
+   const y0t=ty(s0)+h0*.28,y0b=ty(s0)+h0*.62,y1t=ty(s1)+h1*.28,y1b=ty(s1)+h1*.62;
+   x.fillStyle=cols[ci%4];x.globalAlpha=.9;x.beginPath();x.moveTo(x0,y0t);x.lineTo(x1,y1t);x.lineTo(x1,y1b);x.lineTo(x0,y0b);x.closePath();x.fill();
+   x.globalAlpha=.5;x.fillStyle='#000';x.beginPath();const k=.16;const m=(p,q)=>p+(q-p)*k;x.moveTo(m(x0,x1),m(y0t,y1t)+3);x.lineTo(m(x1,x0),m(y1t,y0t)+2);x.lineTo(m(x1,x0),m(y1b,y0b)-2);x.lineTo(m(x0,x1),m(y0b,y1b)-3);x.closePath();x.fill();x.globalAlpha=1;ci++})});
+  for(let y=0;y<h;y+=4){x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,y,w,1.5)}});
+ const signT=makeSign('GALLERY',{w:1024,h:300,size:190,glow:'#ff2b4a',sub:'BACK TO THE 3D ART GALLERY',subCol:'#00f0ff'});
+ const matT=ctex(256,256,(x,w,h)=>{x.fillStyle='rgba(8,5,14,.85)';x.fillRect(0,0,w,h);x.strokeStyle='#FFD400';x.lineWidth=9;x.lineCap='round';x.lineJoin='round';for(let i=0;i<3;i++){x.globalAlpha=.95-i*.3;const cy=70+i*65;x.beginPath();x.moveTo(70,cy+36);x.lineTo(w/2,cy);x.lineTo(w-70,cy+36);x.stroke()}x.globalAlpha=1;x.strokeStyle='#ff2b4a';x.lineWidth=5;x.strokeRect(5,5,w-10,h-10)});
+ const portalMat=new THREE.MeshBasicMaterial({map:corrT,fog:false}),signMat=new THREE.MeshBasicMaterial({map:signT,transparent:true,depthWrite:false,fog:false}),matMat=new THREE.MeshBasicMaterial({map:matT,transparent:true,depthWrite:false,fog:false});
+ signMat.color.setScalar(1.5);matMat.color.setScalar(1.3);
+ const pb=portalMat.color.clone(),sb=signMat.color.clone();
+ const slab=new THREE.Group();slab.position.set(GD.x,0,GD.z);lobby.add(slab);
+ // free-standing slab (this wall space is all prizes and framed art, so the door stands on the floor)
+ box(.3,GD.H+.4,GD.W+.5,M.matteBlack,0,(GD.H+.4)/2,0,slab);
+ box(.34,.06,GD.W+.56,yel,0,GD.H+.4,0,slab);box(.36,.04,GD.W+.6,M.chrome,0,.02,0,slab);
+ const ghs=[],leaves=[],signs=[];
+ [1,-1].forEach(sd=>{const g=new THREE.Group();g.position.z=0;g.rotation.y=sd>0?Math.PI/2:-Math.PI/2;slab.add(g);const Z=.155;
+  const portal=new THREE.Mesh(new THREE.PlaneGeometry(GD.W,GD.H),portalMat);portal.position.set(0,GD.H/2,Z);fxMat(portal);g.add(portal);
+  [[-hw-T/2,GD.H/2,T,GD.H+T],[hw+T/2,GD.H/2,T,GD.H+T],[0,GD.H+T/2,GD.W+2*T,T]].forEach(([x,y,w,h])=>box(w,h,.06,yel,x,y,Z+.03,g));
+  [[-1,red],[1,cya]].forEach(([s,m])=>{const o=.03*s;[[-hw-T/2,GD.H/2,T*.6,GD.H+T],[hw+T/2,GD.H/2,T*.6,GD.H+T],[0,GD.H+T/2,GD.W+2*T,T*.6]].forEach(([x,y,w,h])=>fxMat(box(w,h,.045,m,x+o,y,Z+.025,g)))});
+  [-1,1].forEach(s=>{const piv=new THREE.Group();piv.position.set(s*hw,0,Z+.05);g.add(piv);const lw=GD.W/2;
+   box(lw,GD.H,.05,M.matteBlack,-s*lw/2,GD.H/2,0,piv);box(.06,GD.H,.06,yel,-s*(lw-.03),GD.H/2,.01,piv);[.5,1.4,2.3].forEach(y=>box(lw*.8,.05,.055,M.neonY,-s*lw/2,y,.005,piv));leaves.push(piv)});
+  rbox(3.1,.86,.1,M.matteBlack,0,GD.H+.62,Z,g,.04);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.9,.85),signMat);sign.userData.noAO=true;sign.position.set(0,GD.H+.62,Z+.07);g.add(sign);signs.push(sign);
+  [0xff2b4a,0x00f0ff].forEach(c=>{const m=new THREE.Mesh(sign.geometry,new THREE.MeshBasicMaterial({map:signT,color:new THREE.Color(c).multiplyScalar(1.6),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));m.position.set(0,GD.H+.62,Z+.075);fxMat(m);g.add(m);ghs.push(m)});
+  const mat=new THREE.Mesh(new THREE.PlaneGeometry(GD.W,1.5),matMat);mat.rotation.x=-Math.PI/2;mat.position.set(0,.012,Z+.9);fxMat(mat);g.add(mat)});
+ let gt=1.2,gon=0;
+ DOORFX.push((dt,now)=>{
+  gt-=dt;if(gt<0){gt=rand(1.0,3.2);gon=rand(.1,.28)}
+  if(gon>0){gon-=dt;const jx=rand(-.025,.025),dim=Math.random()<.3?.3:1;ghs.forEach((m,i)=>{m.material.opacity=.7;m.position.x=((i%2)?-1:1)*rand(.02,.075);m.position.y=GD.H+.62+rand(-.02,.02)});signs.forEach(s=>s.position.x=jx);signMat.color.copy(sb).multiplyScalar(dim)}
+  else{ghs.forEach(m=>m.material.opacity=0);signs.forEach(s=>s.position.x=0);signMat.color.copy(sb)}
+  const d=Math.hypot(camera.position.x-GD.x,camera.position.z-GD.z);const want=GD.going?1:clamp((4.2-d)/2.4,0,1);GD.open+=(want-GD.open)*Math.min(1,dt*6);
+  leaves.forEach(l=>l.scale.x=Math.max(.06,1-GD.open*.94));
+  portalMat.color.copy(pb).multiplyScalar(.82+Math.sin(now*3)*.1+GD.open*.25+(GD.going?1.2:0));
+  matMat.opacity=.7+Math.sin(now*5)*.3});
+ TARGETS.push({id:'gallery-door',p:new THREE.Vector3(GD.x,1.4,GD.z),r:6,zone:'lobby',label:'E · Door to the 3D Art Gallery',act:()=>goGallery()});
+}
+// fade card + navigation (same frame, never a new tab)
+const galFade=document.createElement('div');galFade.id='galFade';
+galFade.style.cssText='position:fixed;inset:0;z-index:60;background:#000;opacity:0;pointer-events:none;transition:opacity .5s;display:flex;align-items:center;justify-content:center;font:900 min(7vw,44px) Impact,"Arial Black",sans-serif;letter-spacing:3px;color:#FFD400;text-shadow:3px 0 #ff2b4a,-3px 0 #00f0ff,0 0 30px rgba(255,212,0,.6);text-align:center';
+galFade.textContent='TO THE 3D ART GALLERY…';document.body.appendChild(galFade);
+function goGallery(){if(GD.going)return;GD.going=performance.now();const url=galleryReturnURL();
+ try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}
+ try{writeSave(true)}catch(e){}
+ try{SFX.fanfare()}catch(e){}glitch(1);msg('Opening the door to the 3D Art Gallery…','#FFD400');
+ galFade.style.opacity='1';
+ setTimeout(()=>{window.__galGo=url;location.href=url},560)}
+function galDoorTick(){if(GD.going||play.mode!=='walk'||!play.started||play.freeCam||modal.open||curZone!=='lobby')return;
+ // walking up to the doorway (collision stops you ~.47 m from the slab, inside the frame width) triggers it
+ if(Math.abs(play.pos.x-GD.x)<.75&&Math.abs(play.pos.z-GD.z)<GD.W/2-.1)goGallery()}
+if(FROM_GAL)setTimeout(()=>{if(play.started)msg('Welcome back from the 3D Art Gallery. The GALLERY door on the west wall (past the Prize Counter) leads back.','#00f0ff')},2400);
+
 function galPlay(gal){if(!gal.v.src||gal.v.src==='')gal.v.src=galMp4(gal.p);const p=gal.v.play();if(p&&p.catch)p.catch(()=>{})}
 function galStop(gal,drop){gal.v.pause();if(drop){try{gal.v.removeAttribute('src');gal.v.load()}catch(e){}if(gal.scr.material.map!==gal.poster){gal.scr.material.map=gal.poster;gal.scr.material.needsUpdate=true}gal.vt=null;gal.started=false}}
 function galKick(){for(const gal of GALS)if(gal.on&&gal.v.paused)galPlay(gal)}
@@ -3929,7 +4010,7 @@ function openGalCredits(){
 }
 
 // ================= INPUT =================
-function start(){if(play.started)return;play.started=true;audioUnlock();if(isTouch){let seen=false;try{seen=!!localStorage.getItem('tpf_howto')}catch(e){}if(!seen)showHowto(true);rotHint()}$('overlay').style.display='none';relock();setAmb(curZone);msg('Welcome to the Prize Floor. v0.7.10: 258 framed works on the walls — look at one and press E for its credit.','#FFD400')}
+function start(){if(play.started)return;play.started=true;audioUnlock();if(isTouch){let seen=false;try{seen=!!localStorage.getItem('tpf_howto')}catch(e){}if(!seen)showHowto(true);rotHint()}$('overlay').style.display='none';relock();setAmb(curZone);msg('Welcome to the Prize Floor. v0.7.11: 258 framed works on the walls — look at one and press E for its credit.','#FFD400')}
 let pausedAt=-1e9;
 $('overlay').addEventListener('click',()=>{if(performance.now()-pausedAt<700)return;if(!play.started)start();else{audioUnlock();$('overlay').style.display='none';relock()}});
 $('qLow').onclick=e=>{e.stopPropagation();S.qualityManual=true;setQuality('low')};$('qHigh').onclick=e=>{e.stopPropagation();S.qualityManual=true;setQuality('high')};
@@ -4028,7 +4109,7 @@ function update(dt){
  for(const p of PUSHERS){if(p.zone===curZone){const near=camera.position.distanceTo(p.worldPos);if(near<(Q.high?15:10)||play.machine===p.id){p.step(dt,near);p.update(dt)}}}
  for(const id in MACHINES){const m=MACHINES[id];if(m.kind==='screen'&&(m.w.id===curZone||play.machine===id))m.update(dt)}
  if(GS.queue.length&&!modal.open)openNextChoice();
- updateToaster(dt);updateLights(dt,now);updateParticles(dt);updateChase(now);if(lobby.visible)updateDoors(dt,now);
+ updateToaster(dt);galDoorTick();updateLights(dt,now);updateParticles(dt);updateChase(now);if(lobby.visible)updateDoors(dt,now);
  GLITCH.forEach(g=>{if(!isVisibleChain(g.g))return;g.t-=dt;if(g.t<0){g.t=rand(2,7);g.on=.18}if(g.on>0){g.on-=dt;g.r.material.opacity=.5;g.c.material.opacity=.5;g.r.position.x=rand(-.04,.04);g.c.position.x=-g.r.position.x}else{g.r.material.opacity=0;g.c.material.opacity=0}});
  if(curZone==='signal'||curZone==='lobby'){staticT-=dt;if(staticT<0){staticT=1/14;drawStatic()}}
  const W_=WING[curZone];if(W_){if(W_.neon)W_.neon.material.opacity=Math.random()<.03?.35:1;
@@ -4091,6 +4172,7 @@ window.TPF={S,PUSHERS,MACHINES,play,version:VERSION,WINGS,PRIZES,CARDS,Q,COLL,PA
  psim(id,warm,n,dt=.45,aim=null){const m=MACHINES[id];this.goto(id);FASTSIM=true;S.tokens=1e7;const run=k=>{let s0=S.stubs,t0=S.tokens;for(let i=0;i<k;i++){m.lastDrop=0;m.aimX=aim==null?rand(-4,4):aim;m.drop();this.sim(id,dt)}return{tok:t0-S.tokens,stubs:S.stubs-s0}};try{run(warm);const r=run(n);const ex=m.pstate?null:null;return{id,tok:r.tok,stubs:Math.round(r.stubs),rtp:+(r.stubs/r.tok).toFixed(3),coins:m.coins.length,kinds:this.pstate(id).kinds,spins:m.spins||0,flags:m.flags,feverT:m.feverT,t:+m.t.toFixed(1)}}finally{FASTSIM=false}},
 };
 if(QS.has("shot"))window.__dbg={scene,camera,THREE,pick(nx,ny){const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(nx,ny),camera);return r.intersectObjects(scene.children,true).filter(h=>isVisibleChain(h.object)).slice(0,4).map(h=>{const o=h.object;const wp=new THREE.Vector3();o.getWorldPosition(wp);return {d:+h.distance.toFixed(2),type:o.type,geo:o.geometry&&o.geometry.type,mat:o.material&&(o.material.type||"multi"),wp:[wp.x,wp.y,wp.z].map(v=>+v.toFixed(2)),par:o.parent&&o.parent.type,ud:JSON.stringify(o.userData).slice(0,60)}})}};
+window.TPF.galleryURL=galleryReturnURL;window.TPF.GD=GD;
 if($('qCredits'))$('qCredits').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openGalCredits()});
 window.__ready=true;
 </script>

@@ -1,7 +1,16 @@
-# Toasty's Prize Floor: v0.7.10 (six wings, twenty-nine machines, wall TVs, 258 NFT frames)
+# Toasty's Prize Floor: v0.7.11 (six wings, twenty-nine machines, wall TVs, 258 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+## v0.7.11: GALLERY door back to the 3D Art Gallery (2026-12-07)
+
+A free-standing neon GALLERY door (yellow #FFD400 frame, red/cyan glitch-flicker sign, sliding leaves, chevron floor mat) stands in the west half of the lobby, between the spawn and Crusty's Prize Counter (the lobby walls are full of prizes and framed works). It is always there. Walk up to it, or look at it and press E / click / tap / USE, and the game fades out and navigates the **same frame** (`location.href`, never a new tab).
+
+- Destination: the `ret` query value when it is a valid gallery URL, else `https://therapytoaster.github.io/art-gallery/?from=prize`.
+- `ret` is accepted only when it parses as an `https:` URL on `therapytoaster.github.io`, `www.therapytoaster.com` or `therapytoaster.com`, with no credentials or port, and its path is `/art-gallery` or starts with `/art-gallery/` (the URL parser resolves `..`, backslashes and encoded tricks first). `from=prize` is added if the URL has no `from` param.
+- `?from=gallery` starts you in front of the door facing it and shows a welcome-back message.
+- QA hooks: `TPF.galleryURL()` returns the resolved destination, `TPF.GD` is the door state.
 
 ## Live tree trim (2026-12-05)
 
