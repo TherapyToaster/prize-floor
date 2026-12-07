@@ -1,7 +1,21 @@
-# Toasty's Prize Floor: v0.7.11 (six wings, twenty-nine machines, wall TVs, 258 NFT frames)
+# Toasty's Prize Floor: v0.7.12 (six wings, twenty-nine machines, wall TVs, 275 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+## v0.7.12: 17 more framed works (2026-12-07 add-on)
+
+Seventeen more pieces from the 2026-12-07 GIF pack (23 pieces; permission confirmed by Coty, 4:12 PM ET Dec 7). The v0.7.11 neon GALLERY door and the high-score reporter are unchanged.
+
+- Coty's own GLITCHED SKULLZ #014, credited "GLITCHED SKULLZ #014 · GLITCHED SKULLZ by Coty Lake" (plaque COTY LAKE, gold frame). The lobby north wall has no free slot without moving shipped frames, so #014 hangs on the No Signal Hall left high wall, the same wall as the left part of the lobby north wall (about 8 m from GLITCHED SKULLZ #008 and Mr. Toasty Skullz), beside the Mr. Toasty logo.
+- Five more new pieces share that wall: NEURAL OFFSET and C¥฿ΞR LISA (Quantum Vortex), Stepping through the Keyhole (BLACK OUT), hourglass (broken things) and Two reflections. One consciousness. An endless universe between them. (Emotive Code).
+- No Signal Hall right high wall (7): rose, nuclear, diamond and saturn (broken things), MINTKING (OUT OF SYSTEM), Eclipse, Interrupted (AFTER THE GATHERING), ▽▲ DΞSCΞNT ▲▽ (DRK☠ΞVʘ).
+- No Signal Hall back mid wall (4): Falling Apart (Depth of the soul), Apocalypse (Fragmented Realities), familiar theme (open objkt), Believers (Community).
+- All 258 previously shipped frames keep their exact positions and credits. No artist was listed for the 16 guest pieces, so they are credited to their collection.
+- Short loops: Stepping through the Keyhole (0.75 s), MINTKING (0.31 s), saturn (0.75 s) and Apocalypse (0.5 s) were re-encoded from the original GIFs as repeated loops of 1.0 to 1.5 s. Every shipped tile is at least 1 s.
+- Six pieces held back under the brand rules: Cyber Armageddon (a recognizable Tesla Cybertruck burning in every frame), Cigarette (lit cigarette and smoke, tobacco title), amphetamine morning (drug name in the title), Signal Lost by Quantum Vortex (fighter jet, targeting reticle and explosions: war imagery, borderline; its id in the pack collides with the shipped SIGNAL LOST from DEATH IS A GLITCH), 🌈_SPECTRUM_04:20_⚡️ (4:20 is cannabis slang and a hand holds a lit, smoking stick: borderline drug) and Phobic mind (two crossed cigarettes in a prohibition emblem: borderline tobacco).
+- Believers (borderline): the shared Skullz pack flags it excluded for its religious title. Coty's rule for this pack was to hold it only if religious-provocative and ship it if neutral. The frames are silhouetted figures under a colorful sky with no cross or other religious symbol, so it ships. Pull it if the title alone should hold it.
+- Ownership audit: no in-game text, plaque, credit list or catalog entry says Coty holds or owns any piece. Coty's 23 pieces (22 GLITCHED SKULLZ/Mr. Toasty's Skullz pieces plus #014) are credited to Coty Lake as the artist only. GLITCHED SKULLZ #008, #037 and #092 stay on the walls as his art. No WEThBandits piece is on the walls or in the catalog.
 
 ## v0.7.11: GALLERY door back to the 3D Art Gallery (2026-12-07)
 
