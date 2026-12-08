@@ -117,7 +117,7 @@ body.inMachine #rot{display:none!important}
 <script type="importmap">
 {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/","rapier":"./vendor/rapier.es.js"}}
 </script>
-<!-- preview copy: ARTcade high-score reporter removed --></head>
+<!-- hs-report omitted in preview --></head>
 <body>
 <canvas id="c"></canvas>
 <div id="overlay">
@@ -214,7 +214,7 @@ let saveDirty=needStarterSave,lastTableSave=0;
 function markSave(){saveDirty=true}
 const PUSHERS=[];
 function writeSave(withTables){
- try{if(withTables)for(const p of PUSHERS)if(p.dirtyTable||!S.tables[p.id]){S.tables[p.id]=p.serialize();p.dirtyTable=false}
+ try{if(withTables)for(const p of PUSHERS)if(p.settled&&(p.dirtyTable||!S.tables[p.id])){S.tables[p.id]=p.serialize();p.dirtyTable=false}
   localStorage.setItem(SAVE_KEY,JSON.stringify(S));saveDirty=false}catch(e){}}
 addEventListener('pagehide',()=>writeSave(true));
 addEventListener('beforeunload',()=>writeSave(true));
@@ -1221,6 +1221,15 @@ class Pusher{
   this.settling=600;this.prime=26}
  sweep(){for(let i=this.coins.length-1;i>=0;i--){const c=this.coins[i];if(c.b.translation().y<-1.2)this.removeBody(c)}}
  settle(){while(this.settling>0){this.physStep();if(this.settling%30===0)this.sweep()}for(let i=0;i<(this.prime||0);i++){this.addBody('coin',rand(-4,4),6.4,DROP_Z,null,randi(0,3));for(let k=0;k<48;k++)this.physStep();this.sweep()}this.sweep();this.settling=0;this.prime=0}
+ // v0.7.13: the same settle() split into time slices (resumable) so the ~1850 physics steps per machine never form one long main-thread task
+ settleStep(ms){const t0=performance.now();
+  while(this.settling>0){this.physStep();if(this.settling%30===0)this.sweep();if(performance.now()-t0>ms)return false}
+  const P=this.prime||0;if(this._pi===undefined){this._pi=0;this._pk=0}
+  while(this._pi<P){if(this._pk===0)this.addBody('coin',rand(-4,4),6.4,DROP_Z,null,randi(0,3));
+   while(this._pk<48){this.physStep();this._pk++;if(performance.now()-t0>ms)return false}
+   this.sweep();this._pi++;this._pk=0;if(performance.now()-t0>ms)return false}
+  this.sweep();this.settling=0;this.prime=0;this._pi=undefined;this._pk=0;this.settled=true;return true}
+ ensureSettled(){if(this.settled)return;while(!this.settleStep(1e9));this.sync()}
  physStep(){this.t+=STEP;this.pusher.setNextKinematicTranslation({x:0,y:.76,z:this.pz(this.t)});if(this.kin)this.kin(this.t);this.world.step();if(this.settling>0)this.settling--}
  frontPoint(x=0){return this.group.localToWorld(new THREE.Vector3(x,0,FLOOR_FRONT+.4))}
  step(dt,near){this.acc=Math.min(this.acc+dt,1/15);let n=0;while(this.acc>=STEP&&n<8){this.physStep();this.acc-=STEP;n++}this.post(dt,near)}
@@ -3202,7 +3211,7 @@ function tcfg(m){return TCFG[m.id]||TCFG[m.kind==='pusher'?'pusher':m.id]||{g:1,
 function touchMachineUI(m){const c=m?tcfg(m):null;$('tLR').style.display=c&&c.lr?'flex':'none';$('tNudge').style.display=m&&m.kind==='pusher'?'block':'none';
  const x=$('tX');x.innerHTML='';if(c&&c.x)for(const [lab,k] of c.x){const b=document.createElement('button');b.textContent=lab;b.dataset.k=k;x.appendChild(b)}
  document.body.classList.toggle('inMachine',!!m)}
-function enterMachine(id){const m=MACHINES[id];if(!m)return;play.mode='machine';play.machine=id;const v=m.view;
+function enterMachine(id){const m=MACHINES[id];if(!m)return;if(m.ensureSettled)m.ensureSettled();play.mode='machine';play.machine=id;const v=m.view;
  const mm=new THREE.Matrix4().lookAt(v.pos,v.look,new THREE.Vector3(0,1,0));const q=new THREE.Quaternion().setFromRotationMatrix(mm);
  play.tween={from:{p:camera.position.clone(),q:camera.quaternion.clone()},to:{p:v.pos.clone(),q},t:0};$('mhelp').textContent=isTouch?tcfg(m).h+' · BACK leaves':m.help;$('mhelp').style.display='block';$('cross').style.display='none';$('prompt').style.display='none';play.target=null;
  if(isTouch)touchMachineUI(m);
@@ -4128,7 +4137,7 @@ function update(dt){
  const z=zoneAt(play.pos);if(z!==curZone)setZone(z);updateVisibility();
  if(play.mode==='walk'&&play.started&&!play.tween&&!play.freeCam){const t=findTarget();if(t!==play.target){play.target=t;$('prompt').style.display=t?'block':'none';if(t)$('prompt').textContent=isTouch?t.label.replace('E ·','USE ·'):t.label}}
  const now=performance.now()/1000;
- for(const p of PUSHERS){if(p.zone===curZone){const near=camera.position.distanceTo(p.worldPos);if(near<(Q.high?15:10)||play.machine===p.id){p.step(dt,near);p.update(dt)}}}
+ for(const p of PUSHERS){if(p.zone===curZone){const near=camera.position.distanceTo(p.worldPos);if(near<(Q.high?15:10)||play.machine===p.id){if(!p.settled)p.ensureSettled();p.step(dt,near);p.update(dt)}}}
  for(const id in MACHINES){const m=MACHINES[id];if(m.kind==='screen'&&(m.w.id===curZone||play.machine===id))m.update(dt)}
  if(GS.queue.length&&!modal.open)openNextChoice();
  updateToaster(dt);galDoorTick();updateLights(dt,now);updateParticles(dt);updateChase(now);if(lobby.visible)updateDoors(dt,now);
@@ -4156,7 +4165,7 @@ function frame(){const n=performance.now();const dt=Math.min(.05,(n-last)/1000);
 
 // ================= BOOT =================
 await yieldFrame();
-for(const p of PUSHERS){p.seed();p.settle();p.sync()}
+for(const p of PUSHERS){p.seed();p.sync()}// v0.7.13: settle() moved to a background, time-sliced pass after first paint (nearest wing first); a machine you walk up to is settled on the spot
 refreshHaul();hud();drawToasterScreen();[TM,ED,LS,SL,RY,RP].forEach(m=>{m.draw();m.dirty=false});NEWM.forEach(m=>{m.draw&&m.draw()});
 await Promise.race([Promise.all(loadedTex),new Promise(r=>setTimeout(r,4000))]);
 await yieldFrame();
@@ -4168,7 +4177,10 @@ await yieldFrame();
 applyShadows();LP.spot.castShadow=Q.high;buildComposer();
 setZone(zoneAt(play.pos),true);updateVisibility();
 camera.position.copy(play.pos);camera.quaternion.setFromEuler(_eu.set(play.pitch,play.yaw,0));
+try{await Promise.race([renderer.compileAsync?renderer.compileAsync(scene,camera):Promise.resolve(),new Promise(r=>setTimeout(r,20000))])}catch(e){console.warn('[prize-floor] compileAsync failed',e&&e.message)}
 requestAnimationFrame(frame);
+{const q=PUSHERS.filter(p=>!p.settled).sort((a,b)=>a.worldPos.distanceTo(play.pos)-b.worldPos.distanceTo(play.pos));
+ (async()=>{for(const p of q){while(!p.settled){if(p.settleStep(10)){p.sync();break}await new Promise(r=>setTimeout(r,0))}}window.__pushersSettled=true})()}
 // ---- test hooks (headless QA)
 window.TPF={S,PUSHERS,MACHINES,play,version:VERSION,WINGS,PRIZES,CARDS,Q,COLL,PAINTINGS,
  cam(px,py,pz,tx,ty,tz){play.freeCam=true;$('prompt').style.display='none';play.target=null;play.tween=null;play.mode='walk';play.machine=null;camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);const zz=zoneAt(camera.position);play.pos.set(px,1.6,pz);if(zz!==curZone)setZone(zz,true);updateVisibility();LP.fade=1;if(LP.next){LP.cur=LP.next;LP.next=null;applySpec(ZSPEC[LP.cur],1)}},
