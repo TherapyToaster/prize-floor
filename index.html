@@ -298,11 +298,12 @@ if(!renderer){glNote('GRAPHICS COULD NOT START ·',true);throw new Error('WebGL 
 try{sessionStorage.removeItem('tpf_gl_reload')}catch(e){}
 // context loss: pause, try to restore, rebuild the post chain; reload once as a last resort (never leave a black canvas)
 let GLLOST=false,glLostAt=0,glTried=false,BOOTED=false;
+let GLX=null;try{GLX=renderer.getContext().getExtension('WEBGL_lose_context')}catch(e){}// must be fetched BEFORE a loss: getExtension() returns null on a lost context, so renderer.forceContextRestore() silently does nothing
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();GLLOST=true;glLostAt=performance.now();glTried=false;console.warn('[prize-floor] WebGL context lost');glNote('GRAPHICS PAUSED · RECOVERING…')},false);
 canvas.addEventListener('webglcontextrestored',()=>{console.warn('[prize-floor] WebGL context restored');GLLOST=false;
  if(!BOOTED){reloadOnce('context restored during boot');return}
  try{scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)});buildComposer();LP.fade=1}catch(err){console.warn('[prize-floor] rebuild after restore failed',err);reloadOnce('rebuild failed')}glNote(null)},false);
-setInterval(()=>{if(!GLLOST)return;const t=performance.now()-glLostAt;if(t>2500&&!glTried){glTried=true;try{renderer.forceContextRestore()}catch(e){}}if(t>8000){glLostAt=performance.now()+1e9;reloadOnce('context never came back')}},500);
+setInterval(()=>{if(!GLLOST)return;const t=performance.now()-glLostAt;if(t>2500&&!glTried){glTried=true;try{if(GLX)GLX.restoreContext()}catch(e){}}if(t>8000){glLostAt=performance.now()+1e9;reloadOnce('context never came back')}},500);
 window.__glInfo=()=>({lost:GLLOST,booted:BOOTED,shaderErrors:window.__shaderErrors||0});
 renderer.debug.onShaderError=(gl,program)=>{if(gl.isContextLost())return;window.__shaderErrors=(window.__shaderErrors||0)+1;let log='';try{log=gl.getProgramInfoLog(program)||''}catch(e){}console.error('[prize-floor] shader failed to compile/link (not a context loss):',log.slice(0,300));if(window.__shaderErrors===1)setTimeout(()=>{try{if(Q.high)setQuality('low')}catch(e){}},0)};
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
