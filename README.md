@@ -1,7 +1,11 @@
-# Toasty's Prize Floor: v0.7.12 (six wings, twenty-nine machines, wall TVs, 275 NFT frames)
+# Toasty's Prize Floor: v0.7.14 (six wings, twenty-nine machines, wall TVs, 313 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+## v0.7.14: 38 more framed works (2026-12-11 add-on)
+
+Thirty-eight more pieces from the 2026-12-11 GIF pack (56 pieces; permission confirmed by Coty, 4:39 PM ET Dec 11). The 13 pieces by Coty Lake (GLITCHED SKULLZ #035, #039, #043, #080 and nine Dead Channel Skullz) hang on the lobby west wall and are credited "by Coty Lake". The other 25 went onto the No Signal and Crypt wing walls. Eighteen pieces from the pack were held back under the brand rules (14 flagged in the pack, 4 more from the frame screen), and short loops were re-encoded to at least 1 s. Every earlier frame stays exactly where it was. The neon GALLERY door, the high-score reporter and the v0.7.13 arrival and settle fixes are unchanged.
 
 ## v0.7.12: 17 more framed works (2026-12-07 add-on)
 
