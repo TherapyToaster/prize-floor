@@ -1,7 +1,11 @@
-# Toasty's Prize Floor: v0.7.14 (six wings, twenty-nine machines, wall TVs, 313 NFT frames)
+# Toasty's Prize Floor: v0.7.15 (six wings, twenty-nine machines, wall TVs, 310 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+## v0.7.15: three pieces pulled (2026-12-12)
+
+Coty decided to pull three pieces from the 2026-12-11 add-on: *HS_S // Residual Soul*, *Retro gamer* and *tr0ubl3*. Their files and their catalog and credits entries are removed, and their wall slots stay empty. Every other frame stays exactly where it was, so the gallery now has 310 frames.
 
 ## v0.7.14: 38 more framed works (2026-12-11 add-on)
 
