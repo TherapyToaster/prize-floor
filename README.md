@@ -1,7 +1,11 @@
-# Toasty's Prize Floor: v0.7.16 (six wings, twenty-nine machines, wall TVs, 323 NFT frames)
+# Toasty's Prize Floor: v0.7.17 (six wings, twenty-nine machines, wall TVs, 323 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+## v0.7.17: artist credits (2026-12-14)
+
+Forty-five outside pieces whose csv listed an artist but whose plaque showed only the collection now name the artist: the five 2026-12-14 pieces (Data Replacement Bliss and Overactive Imagination by Kavimaz, GRIFTELATO by killstrike.eth, Thread by thread by Arctic, Synthesis by arlekin-julia.eth) and forty pieces from earlier batches. The credit reads "name · collection by artist" on the plaque, in the credit view and in WALL CREDITS. Nothing else changed, and every frame stays where it was.
 
 ## v0.7.16: 13 more framed works (2026-12-14 add-on)
 
