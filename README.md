@@ -1,7 +1,11 @@
-# Toasty's Prize Floor: v0.7.15 (six wings, twenty-nine machines, wall TVs, 310 NFT frames)
+# Toasty's Prize Floor: v0.7.16 (six wings, twenty-nine machines, wall TVs, 323 NFT frames)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+## v0.7.16: 13 more framed works (2026-12-14 add-on)
+
+Thirteen pieces from the 2026-12-14 pack (17 pieces): Coty's eight Dead Signal Skullz, credited "by Coty Lake", and five pieces by outside artists (Coty OK'd Kavimaz, killstrike.eth, Arctic and arlekin-julia.eth on Dec 14, 9:10 AM ET). The Dead Signal Skullz hang on the lobby west wall, next to the other pieces by Coty Lake; the outside pieces went to the lobby south wall and the Crypt. The four flagged pieces (Skull of Luci, saint jerome, Surreal Milkshake #2, KyOne #762) were left out, and two short loops were re-encoded to at least 1 s. Every earlier frame stays exactly where it was, and HS_S // Residual Soul, Retro gamer and tr0ubl3 stay pulled.
 
 ## v0.7.15: three pieces pulled (2026-12-12)
 
