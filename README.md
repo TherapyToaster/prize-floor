@@ -1,7 +1,13 @@
-# Toasty's Prize Floor: v0.7.17 (six wings, twenty-nine machines, wall TVs, 323 NFT frames)
+# Toasty's Prize Floor: v0.7.31 (six wings, thirty machines, wall TVs)
 
 Live copy: https://therapytoaster.github.io/prize-floor/ (also on Toasty's ARTcade).
 Play uses in-game Tokens and Stubs only. There is no real money and no crypto.
+
+
+## v0.7.31: wall gallery removed (2026-12-27)
+
+All framed wall-gallery pieces, their credit plaques, the lobby Wall Credits plaque, the Wall Credits button and credits list, and the `gal/` media folder are removed. The older skull atlas tiles on the Crypt wing, the Toaster Pit framed pieces, and the Toaster Slot reel symbols that came from those art sets are removed too. The slot reels now use drawn toast and skull symbols. Coty's skull photos, wing posters, wall TVs, the 30 machines, and the neon GALLERY door back to the 3D Art Gallery stay.
+
 
 ## v0.7.17: artist credits (2026-12-14)
 
@@ -210,8 +216,7 @@ Each wing has its own prizes and a 5-card set. A full set unlocks that wing's pl
 - `qa/` holds the headless Playwright runner, the step generators and the v0.2 QA logs.
 - `vendor/three.module.js` is three.js r170, and `vendor/jsm/` holds its post-processing and environment addons. `vendor/rapier.es.js` is Rapier3d-compat 0.14 with the WASM inlined. Everything runs offline.
 - `assets/`: Coty's art, copied (never edited) from the studio folders:
-  - `nft-atlas.webp`, `photo/` and `art/skz-*` come from the Crypt and Skullz builds.
-  - `art/pit-*` comes from the Toaster Pit.
-  - `sym/` holds the slot symbols.
+  - `photo/` and `art/skz-*` come from the Crypt and Skullz builds.
+  - Slot symbols are drawn in code.
   - `poster/` holds the wing posters, built from the bumbo screenshots and the live kart/burnt-offerings thumbs.
 - `shots/v0.2/`, `shots/v0.3/` and `shots/v0.4/` hold the headless QA screenshots. `qa/gen_v03.py` and `qa/gen_v04.py` build the bot runs.
